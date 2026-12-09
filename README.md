@@ -16,6 +16,9 @@ randomisation).
 | Calibration | `sku1_contract.json` | `sku2_contract.json` |
 | Joint limits | traced by hand on the robot (`sku1_joint_limits.json`, `sku1_hip_envelope.json`) | traced by hand on the robot (`sku2_joint_limits.json`, `sku2_hip_envelope.json`) |
 
+The weighed masses are applied when the model is loaded with `mp4_sim.robot.model.get_spec`; each `pupper.xml` on its
+own carries CAD masses (about 361 g). See the README in each robot's folder under `src/mp4_sim/robot/assets/`.
+
 ## Requirements
 
 - [uv](https://docs.astral.sh/uv/) 0.12.7 or newer. The installer fetches Python 3.12 if needed.
