@@ -1,6 +1,6 @@
 # MD-300-150 servo fits
 
-BAM's `MD300Actuator` (Rhoban/bam pull request #26), model `m6`, one parameter set per output of the MD-300-150 servo
+BAM's `MD300Actuator`, model `m6`, one parameter set per output of the MD-300-150 servo
 module, copied byte for byte from that pull request:
 
 | File | Output | Used for |
