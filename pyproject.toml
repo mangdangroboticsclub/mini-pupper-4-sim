@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "mp4-sim"
-version = "0.2.0"
+version = "0.3.0"
 description = "Mini Pupper v4 simulation foundation: robot models with measured data, servo models, simulation environments"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"

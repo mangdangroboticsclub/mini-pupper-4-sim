@@ -23,4 +23,7 @@ CASES = {
                            contact_solref=CONTACT_SOLREF, sensors=("feet_contact",),
                            attachment=Attachment((35.0, 35.0), (47.2, 47.2), (-5.0, -5.0), 19.0, present=0.5),
                            com_height_mm=(61.0, 70.0), **{**WALK, "masses_json": None}),
+    "sku4q_getup_com": dict(num_envs=8, robot="sku4q", terrain="flat", rows=1, max_init_level=0, collisions=True,
+                            contact_solref=CONTACT_SOLREF, sensors=("feet_contact",), display_collision=True,
+                            com_height_mm=(61.0, 70.0), **{**WALK, "masses_json": None}),
 }

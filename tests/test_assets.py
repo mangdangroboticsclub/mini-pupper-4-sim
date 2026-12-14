@@ -22,6 +22,9 @@ INVARIANTS = {
     "robot/assets/sku_2/pupper.xml": "455316472c9c059c7bb9e2d5236f87c59a6d58e42071c89507fcbe8bf83f3dcf",
     "robot/assets/sku_1/pupper.xml": "5ce84acc8ce53d1597d2f5df8c8ffc1ba3b56055e3f489c395cfc9211d2c2217",
     "robot/assets/sku_1/measured/sku1_contract.json": "48720bbdd8828779189aa5b1b2df7d0f01055870ea55639a31f8eaa1e9796bbe",
+    "robot/assets/sku_4q/pupper.xml": "dc673d96799fdebfe77ed3e28d16f6b648aeff0ef214cb1f761f28535ed4756c",
+    "robot/assets/sku_4q/measured/sku4q_contract.json":
+        "068ef7fa8e9c75250075c0bf73f4dfd03678124db625c2ddfe5027e10abc0275",
     "actuators/params/md300/md300_id_1_m6.json": "167db136411b2cd90f19967249394fbd72c9cb06650868b01f72f273730f0f27",
     "actuators/params/md300/md300_id_2_m6.json": "304edbc8551c682a5e398328be814f76e631506264c2d9bc9edf464810960037",
     "actuators/params/md300/md300_id_3_m6.json": "330cc38b64416421130ec73470aa055b87a2d4e9c66251e002f936b8f7498336",
@@ -57,7 +60,7 @@ def test_a_changed_file_is_refused(tmp_path):
 
 
 def test_limits_files_carry_their_recorded_hashes():
-    for r in (robots.SKU2, robots.SKU1):
+    for r in (robots.SKU2, robots.SKU1, robots.SKU4Q):
         assert r.limits_sha256_file.read_text().split()[0] == paths.sha256(r.limits_json)
         assert r.limits_sha256_file.read_text().split()[1] == r.limits_json.name
 
@@ -105,7 +108,7 @@ def test_text_files_hashed_as_bytes_keep_their_line_endings():
     if shutil.which("git") is None or not (repo / ".git").exists():
         pytest.skip("not a git checkout")
     files = []
-    for r in (robots.SKU2, robots.SKU1):
+    for r in (robots.SKU2, robots.SKU1, robots.SKU4Q):
         for p in list(r.files().values()) + [r.limits_sha256_file] + [
                 r.dir / line.split(maxsplit=1)[1] for line in (r.dir / "SHA256SUMS").read_text().splitlines() if line]:
             if p.suffix.lower() not in paths.TEXT_SUFFIXES and b"\0" not in p.read_bytes():

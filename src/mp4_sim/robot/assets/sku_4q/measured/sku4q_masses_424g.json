@@ -1,0 +1,21 @@
+{
+ "robot": "sku4q",
+ "total_kg": 0.424,
+ "module_kg": 0.06682,
+ "leg_kg": 0.0065,
+ "base_com_x_m": 0.016765,
+ "base_com_y_m": -0.0003045,
+ "base_com_dz_m": -0.01609,
+ "front_pair_kg": 0.224731,
+ "rear_pair_kg": 0.199269,
+ "whole_com_mm": {
+  "x": 4.27,
+  "y": -0.1,
+  "z": -6.92,
+  "height_above_floor": 65.93
+ },
+ "source": "weighed: total 424.0 g; x: level, front/rear 203.0/180.0 g; y: level, left/right 220.0/220.0 g; z not weighed: the SKU1's measured whole-robot centre of mass stands in (provisional). The whole robot's centre of mass (base frame, at the contract's stand, the 5.5 mm foot sphere's contact points): x +4.27 mm, y -0.10 mm, z -6.92 mm (65.93 mm above the floor). A servo module 66.82 g and a leg's thigh and calf 6.5 g as on the SKU2; the base's centre of mass (base_com_*) solved by mp4_sim.robot.weighing so that the model at the contract's stand has this whole-robot centre of mass. The front/rear pair sum (383 g) and the left/right pair sum (440 g) differ from the whole robot's 424 g: each split is used as a fraction, the total as weighed.",
+ "provisional": [
+  "centre of mass z"
+ ]
+}

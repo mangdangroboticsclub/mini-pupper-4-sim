@@ -35,15 +35,18 @@ def test_wheel_has_every_data_file(wheel):
     assert want <= names, sorted(want - names)[:10]
     for must in ("mp4_sim/robot/assets/sku_2/pupper.xml", "mp4_sim/robot/assets/sku_2/parts/FR_foot.stl",
                  "mp4_sim/robot/assets/sku_1/parts/base_screen_face.obj",
+                 "mp4_sim/robot/assets/sku_4q/parts/base_screen_face.obj",
+                 "mp4_sim/robot/assets/sku_4q/urdf/sku_4q.urdf",
+                 "mp4_sim/robot/assets/sku_4q/measured/sku4q_joint_limits.sha256",
                  "mp4_sim/robot/assets/sku_2/measured/sku2_joint_limits.sha256",
                  "mp4_sim/actuators/params/md300/md300_id_1_m6.json", "mp4_sim/envs/data/terrain_tile1_hmap.npz",
                  "mp4_sim/envs/data/stairs/four_steps.json", "mp4_sim/actuators/bam/LICENSE"):
         assert must in names, must
     counts = {s: sum(1 for n in names if n.endswith(s)) for s in (".stl", ".xml", ".json", ".npz")}
-    assert counts[".stl"] >= 75 and counts[".xml"] >= 4 and counts[".json"] >= 18 and counts[".npz"] == 1
+    assert counts[".stl"] >= 117 and counts[".xml"] >= 6 and counts[".json"] >= 23 and counts[".npz"] == 1
 
 
 def test_wheel_version_and_no_tests(wheel):
     names = wheel.namelist()
-    assert any(n.startswith("mp4_sim-0.2.0.dist-info/") for n in names)
+    assert any(n.startswith("mp4_sim-0.3.0.dist-info/") for n in names)
     assert not any(n.startswith("tests/") for n in names)

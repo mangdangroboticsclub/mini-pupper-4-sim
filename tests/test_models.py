@@ -175,7 +175,7 @@ def _stand_sim(legs, seconds=2.0):
     return float(d.qpos[2]), tilt, d
 
 
-@pytest.mark.parametrize("legs", FEET + (Legs(robot="sku1"),), ids=("sphere", "mesh", "sku1"))
+@pytest.mark.parametrize("legs", FEET + (Legs(robot="sku1"), Legs(robot="sku4q")), ids=("sphere", "mesh", "sku1", "sku4q"))
 def test_stand_for_2_s_on_flat_ground(legs):
     z, tilt, d = _stand_sim(legs)
     assert tilt < 0.5
@@ -192,9 +192,10 @@ def test_options_and_meta():
         Legs(foot_radius_m=0.03)
     with pytest.raises(ValueError):
         Legs(robot="sku3")
+    assert Legs(robot="sku4q").xml == robots.SKU4Q.xml
     assert legs_of(None) == legs_of({}) == legs_of({"legs": None, "foot": None}) == Legs() == Legs("new")
     assert legs_of(None, robot="sku1") == Legs(robot="sku1")
-    for legs in FEET + (Legs(foot_radius_m=0.006), Legs(robot="sku1")):
+    for legs in FEET + (Legs(foot_radius_m=0.006), Legs(robot="sku1"), Legs(robot="sku4q")):
         assert legs_of({"legs": legs_meta(legs)}) == legs
     m = legs_meta()
     assert (m["legs"], m["model"], m["model_sha256"]) == ("sku_2", "robot/assets/sku_2/pupper.xml", MODEL_SHA256)
@@ -255,7 +256,7 @@ def test_visuals_are_visual_only(robot):
     assert np.array_equal(vis.body_mass, bare.body_mass) and np.array_equal(vis.body_inertia, bare.body_inertia)
     assert collision_table(vis) == collision_table(bare)
     names = {vis.mesh(int(vis.geom_dataid[g])).name for g in range(vis.ngeom) if vis.geom_type[g] == 7}
-    wanted = set() if robot == "sku2" else SKU1_SCREEN
+    wanted = set() if robot == "sku2" else SKU1_SCREEN      # the 4Q's head has the same names
     assert wanted <= names and not names & (set(model.ACCESSORY_MESHES) - wanted)
     for g in range(vis.ngeom):
         if vis.geom_type[g] == 7 and vis.mesh(int(vis.geom_dataid[g])).name in wanted:

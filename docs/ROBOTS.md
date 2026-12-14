@@ -1,18 +1,19 @@
 # The robots and their measured data
 
-`mp4_sim` models two Mini Pupper v4 variants on the same legs, servos and ESP32 board:
+`mp4_sim` models three Mini Pupper v4 variants on the same legs and servos: the SKU2 and the SKU1 on the ESP32 board,
+and the Mini Pupper 4Q on an Arduino UNO Q:
 
-| | SKU2 | SKU1 |
-|---|---|---|
-| Body | long, Raspberry Pi 5 inside, 3S LiPo inside | short |
-| Thigh axes, front to rear | 136.6 mm | 97.1 mm |
-| Weighed mass | 630.5 g (battery and hood in) | 413.4 g (battery, foot caps and display in) |
-| Lidar on the hood (optional) | 43.2 g, 43 mm forward of the base origin | 47.2 g with its mount, 5 mm behind the base origin |
-| Package name | `"sku2"` (the default everywhere) | `"sku1"` |
+| | SKU2 | SKU1 | 4Q |
+|---|---|---|---|
+| Body | long, Raspberry Pi 5 inside, 3S LiPo inside | short | short, UNO Q and its expansion board inside |
+| Thigh axes, front to rear | 136.6 mm | 97.1 mm | 100.1 mm |
+| Weighed mass | 630.5 g (battery and hood in) | 413.4 g (battery, foot caps and display in) | 424 g (front / rear pair 203 / 180 g) |
+| Lidar on the hood (optional) | 43.2 g, 43 mm forward of the base origin | 47.2 g with its mount, 5 mm behind the base origin | (the media carrier and camera are optional, not modelled) |
+| Package name | `"sku2"` (the default everywhere) | `"sku1"` | `"sku4q"` |
 
 Every function that builds or loads something takes the robot (`robots.get("sku1")`, or the name; left out, the SKU2);
-nothing in the package keeps a current robot. A robot is `"sku2"` or `"sku1"` in the code and `sku_2` or `sku_1` as a
-folder. The files of each robot are in `src/mp4_sim/robot/assets/sku_<n>/`
+nothing in the package keeps a current robot. A robot is `"sku2"`, `"sku1"` or `"sku4q"` in the code and `sku_2`,
+`sku_1` or `sku_4q` as a folder. The files of each robot are in `src/mp4_sim/robot/assets/sku_<n>/`
 ([assets README](../src/mp4_sim/robot/assets/README.md)). The model files there are generated from the CAD export by a
 tool that is not part of this repository; they are the reference data the policies record. `mp4_sim.robots` records
 each file's sha256:
@@ -21,6 +22,30 @@ each file's sha256:
 from mp4_sim import robots
 robots.check_files("sku1")        # raises ValueError if a model or measured file differs from its recorded hash
 ```
+
+## The Mini Pupper 4Q
+
+The 4Q is the SKU1's legs, MD-300-150 servo modules, joints, knee tendons and servo signs on the UNO Q body. Its model
+files are made from its STEP assembly by `cad/sku_4q/build_sku4q.py`, which registers the SKU1 model's servo-module
+mesh against each of the 4Q's four modules (0.57 mm RMS: the same module), takes the hip axes from them (they agree to
+0.05 mm with the SKU1's leg geometry) and writes the SKU1's model with:
+
+- the hips 50.051 mm forward and back of the base origin (the SKU1's: 48.538 mm), so the thigh axes are 100.1 mm apart;
+- the 4Q's body as one collision box, 148 x 79.2 x 31.2 mm, its centre 2.0 mm above the base origin (the UNO Q's top
+  is 17.6 mm above it: `top_z_m`), and its head as the optional display collision box (like the SKU1's, 55 deg);
+- the 4Q's body, covers, end plates, UNO Q, expansion board, head and screen as visual meshes, the screen showing its
+  face (`parts/screen_face.png`);
+- the URDF (`urdf/sku_4q.urdf`): the SKU1's with the 4Q's hips and body mesh, and the inertials of the model with the
+  4Q's weighed masses.
+
+The media carrier board and the camera on its mount are left out: the 4Q is modelled bare, as the SKU1 without its lidar.
+The generator writes what it measured to `cad/sku_4q/build_report.json`; `tests/test_sku4q.py` checks the package
+against it.
+
+What stands in for a measurement on the 4Q (`robots.SKU4Q.provisional`): the SKU2's IMU mount and noise profile (the
+UNO Q's firmware maps its IMU to the ESP32 board's frame), the SKU1's joint limits and hip envelope (the same legs; their
+potentiometer track ends recomputed at the 4Q's calibration), and the SKU1's centre-of-mass height (z) (the 4Q was
+weighed front/rear and left/right, not with one end raised).
 
 ## Frames and joints
 
@@ -55,7 +80,9 @@ contract; it is the calibration file.
 A servo angle relative to the stand is `rel = sign * radians(servo_deg)`, where `servo_deg` is the angle the firmware's
 `servo_write` takes without the offset. The conversions to ticks and `dd` are in `calibration.py`.
 
-The two shipped calibrations are of one SKU2 and one SKU1, the units the measured data below were taken on.
+The shipped calibrations are of one SKU2, one SKU1 and one 4Q, the units the measured data below were taken on. The
+4Q's offsets are the ones its web app shows under Settings > Calibration, listed there FL, FR, RL, RR (abduction, hip,
+knee) and written to the file in servo order (FR, FL, RR, RL).
 
 ## How the measured data were measured
 
@@ -126,7 +153,17 @@ does not: every unit has its own servo offsets.
 2. **Joint limits.** The abduction and knee ranges come mostly from the robot's geometry; the hip's track ends move
    with the calibration. Trace your unit's limbs as above if its ranges are narrower, write them in the same format with
    your calibration's `contract_sha256_prefix`, and record the file's sha256 in the `.sha256` file beside it.
-3. **Masses.** Weigh the robot as above and write a masses file with the same keys; pass its path as `masses_json`.
+3. **Masses.** Weigh the robot as above and write its masses file with `mp4_sim.robot.weighing`, which solves the
+   base's centre of mass from the weighings (it reproduces `sku1_masses_413g.json` from the SKU1's); pass its path as
+   `masses_json`:
+
+   ```bash
+   python -m mp4_sim.robot.weighing --robot sku4q --total 424 --front 203 --rear 180 \
+       --left 210 --right 214 --raised-mm 43.5 --raised-front 300 --raised-rear 124 --out my_masses.json
+   ```
+
+   A weighing not made can be left out with `--fallback-robot sku1`: that robot's measured centre of mass stands in for
+   the coordinate, and the file lists it under `provisional`.
 
 To replace a shipped measured file (for example a new fit of a robot's joint limits), work in a source checkout of this
 repository installed in editable mode (`pip install -e .`), not in an installed copy: copy the new file over the old

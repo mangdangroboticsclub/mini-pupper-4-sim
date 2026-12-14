@@ -25,7 +25,8 @@ import numpy as np
 _PACKAGE = Path(__file__).resolve().parent
 # Each robot's calibration file in the package (``robots.Robot.contract_json`` names the same files).
 CONTRACT_FILES = {"sku2": "robot/assets/sku_2/measured/sku2_contract.json",
-                  "sku1": "robot/assets/sku_1/measured/sku1_contract.json"}
+                  "sku1": "robot/assets/sku_1/measured/sku1_contract.json",
+                  "sku4q": "robot/assets/sku_4q/measured/sku4q_contract.json"}
 DEFAULT_ROBOT = "sku2"
 CONTRACT_JSON = _PACKAGE / CONTRACT_FILES[DEFAULT_ROBOT]
 
@@ -41,7 +42,7 @@ F32 = np.float32
 
 
 def contract_path(robot=None) -> Path:
-    """A robot's calibration file in the package: ``robot`` a name (``"sku1"``, ``"sku2"``), an object with a
+    """A robot's calibration file in the package: ``robot`` a name (``"sku1"``, ``"sku2"``, ``"sku4q"``), an object with a
     ``contract_json`` attribute (``robots.Robot``), or None (SKU2)."""
     if robot is None:
         return CONTRACT_JSON

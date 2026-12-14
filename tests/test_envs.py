@@ -31,6 +31,7 @@ SCENE_HASHES = {
     "getup_lidar": "84f9a667c73829514135b916af53d4d227f08f9c902a000e518c73bb154509e6",
     "getup_terrain": "5285d9d092322ba5efe25792e60483e209e98ce416b64350a893d4aafab7618f",
     "sku1_getup_com": "08f3b0cf59f022e013bdef1a0eacb9f67bfafb3bed7e8a80c6449785d647d2d4",
+    "sku4q_getup_com": "cf8984bff8a1928368a02df25707b9062679fe8bcc93dabe220926a16f2f54da",
 }
 
 

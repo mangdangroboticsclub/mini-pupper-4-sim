@@ -1,0 +1,685 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mini Pupper 4Q (sku4q), made by cad/sku_4q/build_sku4q.py from the SKU1's URDF: the 4Q's hips and
+     body (base_link.STL: chassis, covers, UNO Q, expansion board, head; no media carrier or camera), the inertials of the model with the 4Q's weighed masses.
+     The SKU1's URDF: This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="sku_4q">
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="0.016765 -0.0003045 -0.01815625"
+        rpy="0 0 0" />
+      <mass
+        value="0.13072" />
+      <inertia
+        ixx="4.34772948e-05"
+        ixy="-1.05115776e-07"
+        ixz="7.48809512e-07"
+        iyy="5.03193302e-05"
+        iyz="1.24519086e-07"
+        izz="8.98026825e-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://sku_4q/meshes/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.290196078431373 0.290196078431373 0.290196078431373 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://sku_4q/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="back_left_hip_link">
+    <inertial>
+      <origin
+        xyz="0.00305744 0.000222215 0.000996472"
+        rpy="0 0 0" />
+      <mass
+        value="0.06682" />
+      <inertia
+        ixx="1.44637246e-05"
+        ixy="3.38294395e-08"
+        ixz="-2.66998121e-08"
+        iyy="8.31931444e-06"
+        iyz="1.12924777e-07"
+        izz="9.21240709e-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://sku_4q/meshes/back_left_hip_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://sku_4q/meshes/back_left_hip_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="back_left_hip_joint"
+    type="continuous">
+    <origin
+      xyz="-0.050051 0.0315 -0.000640070655818904"
+      rpy="1.57079632679492 0 -1.5707963267949" />
+    <parent
+      link="base_link" />
+    <child
+      link="back_left_hip_link" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="back_left_leg_upper_link">
+    <inertial>
+      <origin
+        xyz="-0.0110739 0.0092228 0.00437324"
+        rpy="0 0 0" />
+      <mass
+        value="0.00517625383" />
+      <inertia
+        ixx="8.1043557e-07"
+        ixy="6.7530115e-07"
+        ixz="-2.90735175e-08"
+        iyy="9.35605652e-07"
+        iyz="2.54500361e-08"
+        izz="1.71160692e-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://sku_4q/meshes/back_left_leg_upper_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://sku_4q/meshes/back_left_leg_upper_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="back_left_leg_upper_joint"
+    type="continuous">
+    <origin
+      xyz="-0.014075 0 0"
+      rpy="3.14159265358979 1.5707963267949 0" />
+    <parent
+      link="back_left_hip_link" />
+    <child
+      link="back_left_leg_upper_link" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="back_left_leg_lower_link">
+    <inertial>
+      <origin
+        xyz="0.0175518 0.015492 -3.4562e-08"
+        rpy="0 0 0" />
+      <mass
+        value="0.00132374617" />
+      <inertia
+        ixx="2.8201647e-07"
+        ixy="-2.98025642e-07"
+        ixz="-1.13721498e-12"
+        iyy="3.41779894e-07"
+        iyz="1.25694051e-12"
+        izz="6.2139395e-07" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://sku_4q/meshes/back_left_leg_lower_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://sku_4q/meshes/back_left_leg_lower_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="back_left_leg_lower_joint"
+    type="continuous">
+    <origin
+      xyz="-0.0353553390593275 0.0353553390593272 0.00165000000000008"
+      rpy="0 0 0" />
+    <parent
+      link="back_left_leg_upper_link" />
+    <child
+      link="back_left_leg_lower_link" />
+    <axis
+      xyz="0 0 1" />
+  </joint>
+  <link
+    name="back_right_hip_link">
+    <inertial>
+      <origin
+        xyz="-0.00305745 -0.000222215 0.000996473"
+        rpy="0 0 0" />
+      <mass
+        value="0.06682" />
+      <inertia
+        ixx="1.44637246e-05"
+        ixy="3.38294395e-08"
+        ixz="2.66998121e-08"
+        iyy="8.31931444e-06"
+        iyz="-1.12924777e-07"
+        izz="9.21240709e-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://sku_4q/meshes/back_right_hip_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://sku_4q/meshes/back_right_hip_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="back_right_hip_joint"
+    type="continuous">
+    <origin
+      xyz="-0.050051 -0.0315 -0.000640070655819214"
+      rpy="1.57079632679486 0 -1.5707963267949" />
+    <parent
+      link="base_link" />
+    <child
+      link="back_right_hip_link" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="back_right_leg_upper_link">
+    <inertial>
+      <origin
+        xyz="-0.0110739 0.0092228 -0.00637324"
+        rpy="0 0 0" />
+      <mass
+        value="0.00517614068" />
+      <inertia
+        ixx="8.10416441e-07"
+        ixy="6.75285211e-07"
+        ixz="2.90729215e-08"
+        iyy="9.35583569e-07"
+        iyz="-2.54493452e-08"
+        izz="1.71156652e-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://sku_4q/meshes/back_right_leg_upper_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://sku_4q/meshes/back_right_leg_upper_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="back_riht_leg_upper_joint"
+    type="continuous">
+    <origin
+      xyz="0.012475000000001 0 0"
+      rpy="3.14159265358979 1.5707963267949 0" />
+    <parent
+      link="back_right_hip_link" />
+    <child
+      link="back_right_leg_upper_link" />
+    <axis
+      xyz="0 0 1" />
+  </joint>
+  <link
+    name="back_right_leg_lower_link">
+    <inertial>
+      <origin
+        xyz="0.0175539 0.0154934 -4.56849e-08"
+        rpy="0 0 0" />
+      <mass
+        value="0.00132385932" />
+      <inertia
+        ixx="2.82105474e-07"
+        ixy="-2.9808539e-07"
+        ixz="1.03344562e-12"
+        iyy="3.41848536e-07"
+        iyz="9.35058793e-13"
+        izz="6.21551654e-07" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://sku_4q/meshes/back_right_leg_lower_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.250980392156863 0.250980392156863 0.250980392156863 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://sku_4q/meshes/back_right_leg_lower_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="back_right_leg_lower_joint"
+    type="continuous">
+    <origin
+      xyz="-0.0353553390593271 0.0353553390593277 -0.00365000000000002"
+      rpy="0 0 0" />
+    <parent
+      link="back_right_leg_upper_link" />
+    <child
+      link="back_right_leg_lower_link" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="front_left_hip_link">
+    <inertial>
+      <origin
+        xyz="0.00305745 -0.000222215 -0.000996473"
+        rpy="0 0 0" />
+      <mass
+        value="0.06682" />
+      <inertia
+        ixx="1.44637246e-05"
+        ixy="-3.38294395e-08"
+        ixz="2.66998121e-08"
+        iyy="8.31931444e-06"
+        iyz="1.12924777e-07"
+        izz="9.21240709e-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://sku_4q/meshes/front_left_hip_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://sku_4q/meshes/front_left_hip_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="front_left_hip_joint"
+    type="continuous">
+    <origin
+      xyz="0.050051 0.0315 -0.000640070655821553"
+      rpy="1.57079632679489 0 -1.5707963267949" />
+    <parent
+      link="base_link" />
+    <child
+      link="front_left_hip_link" />
+    <axis
+      xyz="0 0 1" />
+  </joint>
+  <link
+    name="front_left_leg_upper_link">
+    <inertial>
+      <origin
+        xyz="-0.0110739 0.0092228 0.00637324"
+        rpy="0 0 0" />
+      <mass
+        value="0.00517625383" />
+      <inertia
+        ixx="8.1043557e-07"
+        ixy="6.7530115e-07"
+        ixz="-2.90735175e-08"
+        iyy="9.35605652e-07"
+        iyz="2.54500361e-08"
+        izz="1.71160692e-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://sku_4q/meshes/front_left_leg_upper_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://sku_4q/meshes/front_left_leg_upper_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="front_left_leg_upper_joint"
+    type="continuous">
+    <origin
+      xyz="-0.012475000000001 0 0"
+      rpy="3.14159265358979 1.5707963267949 0" />
+    <parent
+      link="front_left_hip_link" />
+    <child
+      link="front_left_leg_upper_link" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="front_left_leg_lower_link">
+    <inertial>
+      <origin
+        xyz="0.0175518 0.015492 -3.4562e-08"
+        rpy="0 0 0" />
+      <mass
+        value="0.00132374617" />
+      <inertia
+        ixx="2.8201647e-07"
+        ixy="-2.98025642e-07"
+        ixz="-1.13721498e-12"
+        iyy="3.41779894e-07"
+        iyz="1.25694051e-12"
+        izz="6.2139395e-07" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://sku_4q/meshes/front_left_leg_lower_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://sku_4q/meshes/front_left_leg_lower_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="front_left_leg_lower_joint"
+    type="continuous">
+    <origin
+      xyz="-0.0353553390593277 0.0353553390593258 0.00365000000000005"
+      rpy="0 0 0" />
+    <parent
+      link="front_left_leg_upper_link" />
+    <child
+      link="front_left_leg_lower_link" />
+    <axis
+      xyz="0 0 1" />
+  </joint>
+  <link
+    name="front_right_hip_link">
+    <inertial>
+      <origin
+        xyz="-0.00305744 0.000222215 -0.000996473"
+        rpy="0 0 0" />
+      <mass
+        value="0.06682" />
+      <inertia
+        ixx="1.44637246e-05"
+        ixy="-3.38294395e-08"
+        ixz="-2.66998121e-08"
+        iyy="8.31931444e-06"
+        iyz="-1.12924777e-07"
+        izz="9.21240709e-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://sku_4q/meshes/front_right_hip_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://sku_4q/meshes/front_right_hip_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="front_right_hip_joint"
+    type="continuous">
+    <origin
+      xyz="0.050051 -0.0315 -0.000640070655819475"
+      rpy="1.57079632679486 0 -1.5707963267949" />
+    <parent
+      link="base_link" />
+    <child
+      link="front_right_hip_link" />
+    <axis
+      xyz="0 0 1" />
+  </joint>
+  <link
+    name="front_right_leg_upper_link">
+    <inertial>
+      <origin
+        xyz="-0.0110739 0.0092228 -0.00637324"
+        rpy="0 0 0" />
+      <mass
+        value="0.00517614068" />
+      <inertia
+        ixx="8.10416441e-07"
+        ixy="6.75285211e-07"
+        ixz="2.90729215e-08"
+        iyy="9.35583569e-07"
+        iyz="-2.54493452e-08"
+        izz="1.71156652e-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://sku_4q/meshes/front_right_leg_upper_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://sku_4q/meshes/front_right_leg_upper_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="front_right_leg_upper_joint"
+    type="continuous">
+    <origin
+      xyz="0.012475000000001 0 0"
+      rpy="3.14159265358979 1.5707963267949 0" />
+    <parent
+      link="front_right_hip_link" />
+    <child
+      link="front_right_leg_upper_link" />
+    <axis
+      xyz="0 0 1" />
+  </joint>
+  <link
+    name="front_right_leg_lower_link">
+    <inertial>
+      <origin
+        xyz="0.0175539 0.0154934 -4.56849e-08"
+        rpy="0 0 0" />
+      <mass
+        value="0.00132385932" />
+      <inertia
+        ixx="2.82105474e-07"
+        ixy="-2.9808539e-07"
+        ixz="1.03344562e-12"
+        iyy="3.41848536e-07"
+        iyz="9.35058793e-13"
+        izz="6.21551654e-07" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://sku_4q/meshes/front_right_leg_lower_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.250980392156863 0.250980392156863 0.250980392156863 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://sku_4q/meshes/front_right_leg_lower_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="front_right_leg_lower_joint"
+    type="continuous">
+    <origin
+      xyz="-0.0353553390593261 0.0353553390593286 -0.00364999999999994"
+      rpy="0 0 0" />
+    <parent
+      link="front_right_leg_upper_link" />
+    <child
+      link="front_right_leg_lower_link" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+</robot>

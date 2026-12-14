@@ -1,11 +1,13 @@
 # Robot assets
 
-The Mini Pupper v4 models: SKU2 (`sku_2`, the long body) and SKU1 (`sku_1`, the short body on the same legs). Each
+The Mini Pupper v4 models: SKU2 (`sku_2`, the long body), SKU1 (`sku_1`, the short body on the same legs) and the
+Mini Pupper 4Q (`sku_4q`, the SKU1's legs on the UNO Q body). Each
 `pupper.xml` is a generated MJCF (12 hinges, 4 knee tendons, 12 position actuators, IMU site, `stand` keyframe, ghost
 copy `g_*`). `mp4_sim.robots` lists each robot's files with their sha256; `tests/test_assets.py` checks them.
 
 `pupper.xml`, `scene.xml`, `servo_map.json` and `sku_1/parts/base_screen_face.obj` are generated from the CAD export by
-a tool that is not part of this repository (their first lines name it and its files). They are the reference data the
+a tool that is not part of this repository (their first lines name it and its files). The 4Q's are made from the SKU1's
+and the 4Q's STEP assembly by `cad/sku_4q/build_sku4q.py`, which is. They are the reference data the
 policies trained on them record by sha256, and ship exactly as generated.
 
 ## Per SKU
@@ -29,6 +31,11 @@ simulated robot. SKU1's `parts/` holds all 40 meshes and the texture; its front 
 collision box 144 x 80 x 27 mm. The legs, feet, joint axes, knee tendons and servo-map signs are the SKU2's; the CAD
 export's one asymmetric leg is RL (its thigh axis 1.6 mm further out, thigh 50.03 mm).
 
+`sku_4q/pupper.xml` is the SKU1's model with the hips 50.051 mm forward and back of the base origin (thigh axes 100.1 mm
+apart), one base collision box 148 x 79.2 x 31.2 mm (centre 2.0 mm up), and the 4Q's body, UNO Q, expansion board, head
+and screen as the visual meshes; its legs, feet, joints, knee tendons, servo map and the SKU1's CAD mass budget are
+the SKU1's. `sku_4q/urdf/sku_4q.urdf` carries the inertials of the model with the 4Q's weighed masses (424 g).
+
 ## Measured data (`measured/`)
 
 | File | What it is |
@@ -36,12 +43,15 @@ export's one asymmetric leg is RL (its thigh axis 1.6 mm further out, thigh 50.0
 | `sku2_contract.json`, `sku1_contract.json` | The calibration: servo signs, the stand (all twelve joints and the servo coordinates), calibration offsets, firmware ticks, knee tendon coefficients (`mp4_sim.calibration`) |
 | `sku2_masses.json` | The weighed SKU2 (630.5 g): per motor module, per leg, the base takes the rest, the base's centre of mass |
 | `sku1_masses_413g.json` | The weighed SKU1 (413.4 g; the name carries the mass), its centre of mass from scales with the rear raised |
+| `sku4q_contract.json` | The 4Q's calibration: its offsets on the SKU1's signs and stand |
+| `sku4q_masses_424g.json` | The weighed 4Q (424 g), front and rear (`mp4_sim.robot.weighing`); across and in height the SKU1's centre of mass (provisional) |
+| `sku4q_joint_limits.json` + `.sha256`, `sku4q_hip_envelope.json` | The SKU1's limits and hip envelope, the track ends at the 4Q's calibration (provisional) |
 | `sku2_joint_limits.json` + `.sha256`, `sku1_joint_limits.json` + `.sha256` | Each robot's joint limits traced on the robot, and the file's recorded sha256 (`mp4_sim.limits`) |
 | `sku2_hip_envelope.json`, `sku1_hip_envelope.json` | The hip's stop towards the body's middle as a function of the abduction |
 | `imu_mount.json` | The IMU's mounting (sensor to body frame) |
 | `noise_measured.json` | Sensor noise measured on the robot, per channel and element |
 
-The SKU1 uses the SKU2's IMU mount and noise profile.
+The SKU1 and the 4Q use the SKU2's IMU mount and noise profile.
 
 ## How a model is loaded
 

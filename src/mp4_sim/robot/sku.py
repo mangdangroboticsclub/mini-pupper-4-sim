@@ -107,6 +107,11 @@ SKUS: Dict[str, Sku] = {
             ("pupper.xml carries a 360 g CAD mass budget; robot.model applies the weighed "
              "masses (measured/sku2_masses.json) at load time"),
         )),
+        Sku("sku_4q", "Mini Pupper 4Q (UNO Q; SKU1 legs, longer body)", "sku_4q.urdf", notes=(
+            ("pupper.xml carries the SKU1's 360 g CAD mass budget; robot.model applies the weighed "
+             "masses (measured/sku4q_masses_424g.json) at load time"),
+            "the joint limits are the SKU1's (the same legs), at the 4Q's calibration",
+        )),
     )
 }
 
@@ -119,15 +124,15 @@ def available_skus() -> Tuple[str, ...]:
 
 def _canonical(name: str) -> str:
     key = str(name).strip().lower().replace("-", "_").replace(" ", "_")
-    if key.isdigit():
+    if key.isdigit() or key == "4q":
         key = f"sku_{key}"
-    elif key.startswith("sku") and key[3:].isdigit():
+    elif key.startswith("sku") and (key[3:].isdigit() or key[3:] == "4q"):
         key = f"sku_{key[3:]}"
     return key
 
 
 def resolve_sku(sku: "str | Sku | None" = None) -> Sku:
-    """``None`` -> the global default; a name (``"sku_2"``, ``"sku2"``, ``"2"``) -> its SKU."""
+    """``None`` -> the global default; a name (``"sku_2"``, ``"sku2"``, ``"2"``; ``"sku4q"``, ``"4q"``) -> its SKU."""
     if isinstance(sku, Sku):
         return sku
     if sku is None:

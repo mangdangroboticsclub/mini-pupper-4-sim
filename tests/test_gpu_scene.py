@@ -44,7 +44,7 @@ def _env(opt_kw, seconds=0.0):
     return ManagerBasedRlEnv(cfg=cfg, device="cuda:0"), sc
 
 
-@pytest.mark.parametrize("robot", ["sku2", "sku1"])
+@pytest.mark.parametrize("robot", ["sku2", "sku1", "sku4q"])
 def test_env_on_the_scene_settles_at_the_stand(robot):
     from mp4_sim.robot import model
     env, sc = _env(dict(robot=robot, terrain="flat", rows=1, max_init_level=0, randomise=False, masses_json=None,

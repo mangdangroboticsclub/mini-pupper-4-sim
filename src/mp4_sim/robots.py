@@ -2,6 +2,8 @@
 
 - ``sku2``: Mini Pupper v4 SKU2, the long body (Raspberry Pi 5). Every default in the package is SKU2's.
 - ``sku1``: Mini Pupper v4 SKU1, the short body on the same legs, servos and board.
+- ``sku4q``: Mini Pupper 4Q, the SKU1's legs and servos on a body 3.0 mm longer between the thigh axes, with an Arduino
+  UNO Q and its expansion board in place of the ESP32 board.
 
 A robot is chosen by passing it (a name or a ``Robot``) to the functions that build or load something; nothing in the
 package keeps a current robot. Command-line tools add ``--robot`` with ``add_args`` and pass ``get(args.robot)`` on.
@@ -19,7 +21,7 @@ from pathlib import Path
 
 from mp4_sim import paths
 
-ROBOTS = ("sku2", "sku1")
+ROBOTS = ("sku2", "sku1", "sku4q")
 DEFAULT = "sku2"
 # masses names the options may carry as a default: on a robot other than SKU2 they stand for its own (``masses_for``)
 SKU2_DEFAULT_MASSES = (None, "sku2_masses.json")
@@ -136,7 +138,36 @@ SKU1 = Robot(
         "measured/sku1_hip_envelope.json": "c4cd8358e6d264558b675dee03587453df9a43ceda7f6d3d538e298025b51c9a",
     })
 
-_BY_NAME = {r.name: r for r in (SKU2, SKU1)}
+_SKU4Q_DIR = paths.ASSETS / "sku_4q"
+
+# The 4Q's head (visual-only meshes base_display and base_screen) as an optional collision box, made like the SKU1's:
+# the smallest box about both meshes turned about the base's y axis (cad/sku_4q/build_report.json).
+SKU4Q_DISPLAY_BOX = ((0.07632, -0.00019, 0.00625), 55.0, (0.02025, 0.0272, 0.005))
+
+SKU4Q = Robot(
+    "sku4q", "Mini Pupper 4Q (UNO Q; SKU1 legs, longer body)", _SKU4Q_DIR, "sku4q_masses_424g.json",
+    _SKU4Q_DIR / "measured" / "sku4q_contract.json", _SKU4Q_DIR / "measured" / "sku4q_joint_limits.json",
+    _SKU4Q_DIR / "measured" / "sku4q_hip_envelope.json", _SKU2_DIR / "measured" / "imu_mount.json",
+    _SKU2_DIR / "measured" / "noise_measured.json", top_z_m=0.0176, lidar_x_mm=-5.0, lidar_mass_g=47.2,
+    provisional=("IMU mount and noise profile: SKU2's",
+                 "joint limits and hip envelope: the SKU1's (the same legs), at the 4Q's calibration",
+                 "centre of mass height: the SKU1's (front/rear and left/right weighed)"),
+    display_box=SKU4Q_DISPLAY_BOX,
+    hashes={
+        "SHA256SUMS": "4515c1935d36ace361a554eef238a29d2be00ed0bbd7e92990b118fe1534e7b4",     # the model files, meshes
+        "pupper.xml": "dc673d96799fdebfe77ed3e28d16f6b648aeff0ef214cb1f761f28535ed4756c",
+        "scene.xml": "cf77a3dd2047fc94d957d08ba4fa50c1297fee9b33129a20a530c66eeb6c01ec",
+        "servo_map.json": "fa53db99b5761ba62fb82d3aa4c54394f338875a9a6781f03ecdd10ad2dc29ed",
+        "measured/sku4q_contract.json": "068ef7fa8e9c75250075c0bf73f4dfd03678124db625c2ddfe5027e10abc0275",
+        "measured/sku4q_masses_424g.json": "9fa99316e5c1b9ae0922d2755ce7532d0c07d67af8f3bb121ac340f8e3d23c73",
+        # the SKU1's joint limits and hip envelope with the track ends at the 4Q's calibration; to replace them with
+        # limits traced on the 4Q, copy the new files over these two (same names), write the limits' sha256 into
+        # sku4q_joint_limits.sha256 and update both hashes here
+        "measured/sku4q_joint_limits.json": "afff1a4ca4c4da6351ce2f72782b8c3e1dea6ffe4ab90719b4f7038e65e66705",
+        "measured/sku4q_hip_envelope.json": "84c1f22ecbc24f90dcfec5b96b8bd1202789639354b260e42b2d2a1c3a531168",
+    })
+
+_BY_NAME = {r.name: r for r in (SKU2, SKU1, SKU4Q)}
 
 
 def get(robot: "str | Robot | None" = None) -> Robot:
@@ -152,7 +183,8 @@ def get(robot: "str | Robot | None" = None) -> Robot:
 def add_args(parser, default_help: str = "sku2") -> None:
     """``--robot`` (``ROBOTS``; default None, read by ``get`` as SKU2)."""
     parser.add_argument("--robot", choices=ROBOTS, default=None,
-                        help=f"the robot: sku2 (the long body) or sku1 (the short body) (default: {default_help})")
+                        help=f"the robot: sku2 (the long body), sku1 (the short body) or sku4q (the UNO Q) "
+                             f"(default: {default_help})")
 
 
 def check_files(robot: "str | Robot | None" = None) -> dict:
