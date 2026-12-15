@@ -7,7 +7,7 @@ randomisation).
 
 ## The robots
 
-| | Mini Pupper 4 (SKU1) | Mini Pupper 4+ (SKU2) | Mini Pupper 4Q (SKU4Q) |
+| | Mini Pupper 4 (SKU1) | Mini Pupper 4P (SKU2) | Mini Pupper 4Q (SKU4Q) |
 |---|---|---|---|
 | In simulation | <img src="docs/media/sku1.png" width="320" alt="SKU1 standing in simulation"> | <img src="docs/media/sku2.png" width="320" alt="SKU2 standing in simulation, with the optional lidar"> | <img src="docs/media/sku4q.png" width="320" alt="Mini Pupper 4Q standing in simulation"> |
 | Body | short | long | short, 3.0 mm longer between the thigh axes |
