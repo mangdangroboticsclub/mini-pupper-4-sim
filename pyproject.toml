@@ -13,7 +13,7 @@ license = { text = "Apache-2.0" }
 # version pin live in requirements/ and are installed by scripts/install/.
 dependencies = [
     "numpy",
-    "mujoco",
+    "mujoco==3.7.0",
     "torch",
 ]
 
